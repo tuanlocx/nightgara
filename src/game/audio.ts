@@ -1,4 +1,4 @@
-import type { ExhaustStyle } from '../types/bike';
+﻿import type { ExhaustStyle } from '../types/bike';
 import { clamp, clamp01 } from '../utils/math';
 
 interface EngineNodes {
@@ -106,7 +106,7 @@ class EngineAudio {
       try {
         await ctx.resume();
       } catch {
-        // Browser may reject background resume — next gesture will retry.
+        // Browser may reject background resume â€” next gesture will retry.
       }
     }
   }
@@ -162,7 +162,7 @@ class EngineAudio {
     filter.Q.value = tone.resonance;
 
     const shaper = ctx.createWaveShaper();
-    shaper.curve = makeDriveCurve(tone.drive);
+    shaper.curve = makeDriveCurve(tone.drive) as Float32Array<ArrayBuffer>;
     shaper.oversample = '2x';
 
     const engineGain = ctx.createGain();
@@ -211,7 +211,7 @@ class EngineAudio {
       engine.highGain.gain.setTargetAtTime(tone.high, ctx.currentTime, 0.08);
       engine.metalGain.gain.setTargetAtTime(tone.metal, ctx.currentTime, 0.08);
       engine.filter.Q.setTargetAtTime(tone.resonance, ctx.currentTime, 0.08);
-      engine.shaper.curve = makeDriveCurve(tone.drive);
+      engine.shaper.curve = makeDriveCurve(tone.drive) as Float32Array<ArrayBuffer>;
     }
     const rpmNorm = clamp01(params.rpm / Math.max(1, params.redline));
     // Authentic firing frequency ratio: single vs twin vs screaming inline-4
@@ -233,7 +233,7 @@ class EngineAudio {
     const targetGain = load * tone.level * (0.028 + throttle * 0.075) * idlePurr;
     engine.engineGain.gain.setTargetAtTime(targetGain, now, 0.03);
 
-    // Subtle roughness modulation from RPM — cheap vibrato on detune
+    // Subtle roughness modulation from RPM â€” cheap vibrato on detune
     engine.oscSaw.detune.setTargetAtTime(Math.sin(now * 41) * 6 * rpmNorm, now, 0.02);
   }
 
@@ -305,7 +305,7 @@ class EngineAudio {
     osc.stop(now + duration + 0.02);
   }
 
-  /** Mechanical shift "cạch" + optional perfect-shift pop. */
+  /** Mechanical shift "cáº¡ch" + optional perfect-shift pop. */
   playShift(perfect: boolean): void {
     const ctx = this.ensure();
     if (!ctx || !this.master) return;
